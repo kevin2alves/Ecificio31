@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Pagamentos - Edifício 31 Coqueiros</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <style>
+    :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#2563eb;--green:#16a34a;--red:#dc2626;--yellow:#f59e0b;--teal:#0f766e;--shadow:0 20px 50px rgba(15,23,42,.08);--radius:22px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif}.layout{display:grid;grid-template-columns:300px 1fr;min-height:100vh}aside{background:linear-gradient(180deg,#020617,#172554 70%,#1d4ed8);color:white;padding:28px 22px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:13px;align-items:center;margin-bottom:28px}.logo{width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.13);display:grid;place-items:center;font-size:25px}.brand h1{font-size:18px;line-height:1.2;margin:0}.brand small{color:#bfdbfe}nav button{width:100%;border:0;background:transparent;color:#dbeafe;text-align:left;padding:14px 15px;border-radius:15px;cursor:pointer;font-size:14px;font-weight:800;margin:4px 0;display:flex;gap:10px;align-items:center}nav button.active,nav button:hover{background:rgba(255,255,255,.14);color:white}.side-box{margin-top:24px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px;font-size:12px;color:#dbeafe;line-height:1.55}.file-name{margin-top:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);word-break:break-word;color:white}main{padding:28px;overflow:hidden}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px}.top h2{margin:0;font-size:29px}.top p{margin:7px 0 0;color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:11px 14px;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(15,23,42,.05)}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn:hover{transform:translateY(-1px)}input[type=file]{display:none}.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:repeat(6,minmax(135px,1fr));gap:12px;margin-bottom:18px}.filter label{font-size:11px;color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:.05em}.filter select,.filter input{width:100%;margin-top:7px;border:1px solid var(--line);border-radius:13px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(5,minmax(160px,1fr));margin-bottom:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.card h3{margin:0 0 14px;font-size:17px}.kpi{position:relative;overflow:hidden}.kpi .label{font-size:12px;font-weight:900;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}.kpi .value{font-size:25px;font-weight:950;margin-top:9px}.kpi .hint{font-size:12px;color:var(--muted);margin-top:8px}.green .value{color:var(--green)}.red .value{color:var(--red)}.yellow .value{color:var(--yellow)}.blue .value{color:var(--blue)}.teal .value{color:var(--teal)}.two{grid-template-columns:1.05fr .95fr}.chart{height:335px}.chart.small{height:260px}.table-wrap{overflow:auto;border-radius:15px;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;background:white;min-width:900px}th,td{padding:12px 13px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#475569;background:#f8fafc;position:sticky;top:0;z-index:2}td.num{text-align:right;font-variant-numeric:tabular-nums}.badge{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}.ok{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.warn{background:#fef3c7;color:#92400e}.info{background:#dbeafe;color:#1e40af}.rank{display:flex;flex-direction:column;gap:10px}.rank-item{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:white;border:1px solid var(--line);border-radius:15px;padding:12px}.bar{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px}.bar span{height:100%;display:block;border-radius:999px;background:linear-gradient(90deg,var(--green),#22c55e)}.notice{border-left:5px solid var(--yellow);background:#fffbeb;color:#78350f;border-radius:14px;padding:14px;margin-bottom:14px}.footer{margin-top:20px;color:var(--muted);font-size:12px}.empty{padding:22px;text-align:center;color:var(--muted)}@media(max-width:1180px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}.filters{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.top{flex-direction:column}.actions{justify-content:flex-start}}@media(max-width:650px){main{padding:16px}.filters,.kpis{grid-template-columns:1fr}.top h2{font-size:23px}.card{padding:14px}.kpi .value{font-size:22px}}
+  </style>
+</head>
+<body>
+<div class="layout"><aside><div class="brand"><div class="logo">🏢</div><div><h1>Edifício 31 Coqueiros</h1><small>Controlo de pagamentos 2026</small></div></div><nav><button class="active" data-page="resumo">📊 Resumo Geral</button><button data-page="moradores">👥 Dívidas por Morador</button><button data-page="mensal">📅 Acompanhamento Mensal</button></nav><div class="side-box"><strong>Gestão de proximidade e transparência</strong><br>Este portal reforça o compromisso com uma gestão próxima, clara e colaborativa, permitindo acompanhar os pagamentos do condomínio de forma simples e atualizada.<div class="file-name" id="fileLabel">A carregar dados do Google Sheets...</div></div></aside><main><div class="top"><div><h2 id="pageTitle">Resumo Geral</h2><p>Indicadores, gráficos e filtros para acompanhar pagamentos, dívidas, meses pagos e meses pendentes.</p></div><div class="actions"><button class="btn" onclick="document.getElementById('excelInput').click()">📁 Carregar Excel local</button><button class="btn primary" onclick="loadExcelDefault()">🔄 Atualizar Dados</button><input id="excelInput" type="file" accept=".xlsx,.xls" /></div></div><div class="filters"><div class="filter"><label>Período</label><select id="yearFilter"><option value="2026">2026</option></select></div><div class="filter"><label>Piso</label><select id="floorFilter"><option value="all">Todos</option></select></div><div class="filter"><label>Fracção</label><select id="fractionFilter"><option value="all">Todas</option></select></div><div class="filter"><label>Estado</label><select id="statusFilter"><option value="all">Todos</option><option>Regularizado</option><option>Em dívida</option><option>Parcial</option><option>Adiantado</option></select></div><div class="filter"><label>Mês inicial</label><select id="monthStart"></select></div><div class="filter"><label>Mês final</label><select id="monthEnd"></select></div><div class="filter" style="grid-column:1/-1"><label>Pesquisar morador ou fracção</label><input id="nameFilter" placeholder="Ex.: Kevin, 8º A, Rui..." /></div></div><section id="resumo" class="page active"><div class="grid kpis"><div class="card kpi green"><div class="label">Total pago 2026</div><div class="value" id="kpiPaid">-</div><div class="hint">Valor recebido</div></div><div class="card kpi red"><div class="label">Total em dívida 2026</div><div class="value" id="kpiDebt">-</div><div class="hint">Valor pendente</div></div><div class="card kpi yellow"><div class="label">Moradores com dívida</div><div class="value" id="kpiDebtors">-</div><div class="hint">Com pendências</div></div><div class="card kpi teal"><div class="label">Moradores sem dívida</div><div class="value" id="kpiClear">-</div><div class="hint">Regularizados</div></div><div class="card kpi blue"><div class="label">Percentagem de cobrança</div><div class="value" id="kpiRate">-</div><div class="hint">Pago / Total esperado</div></div></div><div class="grid two"><div class="card"><h3>Distribuição: Pago vs Dívida</h3><div class="chart"><canvas id="paidDebtChart"></canvas></div></div><div class="card"><h3>Maiores Pagamentos</h3><div id="topCreditors" class="rank"></div></div></div><div class="grid two" style="margin-top:16px"><div class="card"><h3>Pagamentos por Piso</h3><div class="chart small"><canvas id="paidByFloorChart"></canvas></div></div><div class="card"><h3>Dívida por Piso</h3><div class="chart small"><canvas id="debtByFloorChart"></canvas></div></div></div></section><section id="moradores" class="page"><div class="card"><h3>Tabela detalhada de dívidas por morador</h3><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" onclick="exportCSV('residentTable','dividas_edificio_31_coqueiros.csv')">⬇️ Exportar CSV</button></div><div class="table-wrap"><table id="residentTable"></table></div></div></section><section id="mensal" class="page"><div class="notice">Se os meses Jan-Dez estiverem vazios no Google Sheets, a matriz fica preparada e será preenchida automaticamente quando forem registados valores nos meses.</div><div class="card"><h3>Tendência mensal de arrecadação</h3><div class="chart"><canvas id="monthlyChart"></canvas></div></div><div class="card" style="margin-top:16px"><h3>Matriz mensal: meses pagos, pendentes e sem registo</h3><div class="table-wrap"><table id="monthlyTable"></table></div></div></section><div class="footer" id="updatedAt">Última leitura: -</div></main></div>
+<script>
+
+
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSv-3QY52LcklS6ReFvjp0dqUkP48j3PnuFmbFYJPr81iQzVGKtlGEiyEgGWcAkUw/pub?output=csv";
+const GVIZ_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSv-3QY52LcklS6ReFvjp0dqUkP48j3PnuFmbFYJPr81iQzVGKtlGEiyEgGWcAkUw/gviz/tq";
+const DATA_SOURCE_NAME = "Google Sheets - Registo de pagamentos 2026";
+
+const MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+let records = [], charts = {}, currentFileName = DATA_SOURCE_NAME;
+const aoa = new Intl.NumberFormat('pt-AO',{style:'currency',currency:'AOA',maximumFractionDigits:0});
+const number = new Intl.NumberFormat('pt-AO');
+function clean(v){return v===null||v===undefined?'':String(v).trim()}
+function val(v){if(v===null||v===undefined||v==='')return 0;if(typeof v==='number')return v;return Number(String(v).replace(/\s/g,'').replace(',','.'))||0}
+function money(v){return aoa.format(Number(v||0))}
+function percent(v){return (Number(v||0)*100).toFixed(1).replace('.',',')+'%'}
+function floorOf(fr){const m=clean(fr).match(/^(\d+)/);return m?m[1]:'Outro'}
+function state(r){const expectedAnnual = r.monthly * 12; if(r.paid > expectedAnnual && expectedAnnual>0) return 'Adiantado'; if(r.debt===0) return 'Regularizado'; if(r.paid>0 && r.debt>0) return 'Parcial'; return 'Em dívida'}
+function badge(txt){const c={Regularizado:'ok','Em dívida':'danger',Parcial:'warn',Adiantado:'info'}[txt]||'info'; return `<span class="badge ${c}">${txt}</span>`}
+function monthStatus(r,m){const v=val(r.months[m]); if(v>0)return `<span class="badge ok">Pago ${money(v)}</span>`; if(r.debt>0)return `<span class="badge danger">Pendente</span>`; return `<span class="badge info">Sem registo</span>`}
+
+async function loadExcelDefault() {
+    try {
+        document.getElementById("fileLabel").textContent = "A atualizar dados do Google Sheets...";
+
+        const separator = CSV_URL.includes('?') ? '&' : '?';
+        const response = await fetch(CSV_URL + separator + "v=" + Date.now(), {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Falha ao carregar o CSV publicado. Código HTTP: " + response.status);
+        }
+
+        const csvText = await response.text();
+
+        if (!csvText || csvText.trim().length < 10 || csvText.toLowerCase().includes("<!doctype html")) {
+            throw new Error("A resposta recebida não parece ser um CSV válido.");
+        }
+
+        const workbook = XLSX.read(csvText, {
+            type: "string"
+        });
+
+        currentFileName = DATA_SOURCE_NAME;
+        parseWorkbook(workbook);
+
+        document.getElementById("fileLabel").textContent = "Fonte: Google Sheets CSV";
+    }
+    catch (error) {
+        console.warn("Falha no CSV. A tentar método alternativo GViz...", error);
+
+        try {
+            const rows = await loadGoogleSheetViaGViz();
+            const workbook = XLSX.utils.book_new();
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            XLSX.utils.book_append_sheet(workbook, worksheet, "REGISTO DE PAGAMENTOS DE 2026");
+
+            currentFileName = DATA_SOURCE_NAME;
+            parseWorkbook(workbook);
+
+            document.getElementById("fileLabel").textContent = "Fonte: Google Sheets GViz";
+        }
+        catch (fallbackError) {
+            console.error(fallbackError);
+            document.getElementById("fileLabel").textContent =
+                "Erro ao carregar dados do Google Sheets. Confirme se a folha está publicada como CSV.";
+        }
+    }
+}
+
+function loadGoogleSheetViaGViz() {
+    return new Promise((resolve, reject) => {
+        const callbackName = "googleSheetsCallback_" + Date.now();
+        const script = document.createElement("script");
+
+        window[callbackName] = function(response) {
+            try {
+                if (!response || !response.table || !response.table.rows) {
+                    throw new Error("Resposta GViz inválida.");
+                }
+
+                const rows = response.table.rows.map(row =>
+                    row.c.map(cell => cell ? (cell.f || cell.v || "") : "")
+                );
+
+                delete window[callbackName];
+                script.remove();
+                resolve(rows);
+            }
+            catch (err) {
+                delete window[callbackName];
+                script.remove();
+                reject(err);
+            }
+        };
+
+        script.onerror = function() {
+            delete window[callbackName];
+            script.remove();
+            reject(new Error("Erro ao carregar Google Sheets via GViz."));
+        };
+
+        const separator = GVIZ_URL.includes('?') ? '&' : '?';
+        script.src = GVIZ_URL + separator + "tqx=out:json;responseHandler:" + callbackName + "&v=" + Date.now();
+        document.body.appendChild(script);
+    });
+}
+
+document.getElementById('excelInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;currentFileName=f.name;parseWorkbook(XLSX.read(await f.arrayBuffer(),{type:'array'}));});
+function parseWorkbook(wb){const ws=wb.Sheets[wb.SheetNames[0]];const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null});const headerIndex=rows.findIndex(r=>r.some(c=>clean(c).toLowerCase().includes('frac')));const start=headerIndex>=0?headerIndex+1:4;records=[];for(let i=start;i<rows.length;i++){const row=rows[i];const fraction=clean(row[0]);const name=clean(row[1]);if(!fraction||fraction.toLowerCase().startsWith('loja')||fraction.toLowerCase().includes('total'))continue;const months={};MONTHS.forEach((m,idx)=>months[m]=val(row[5+idx]));const rec={fraction,name,monthly:val(row[2]),paid:val(row[3]),debt:val(row[4]),months,floor:floorOf(fraction)};rec.totalDebt=rec.debt;rec.status=state(rec);rec.monthsPaid=MONTHS.filter(m=>val(rec.months[m])>0).length;rec.monthsPending=Math.max(0,Math.ceil(rec.debt/(rec.monthly||1)));records.push(rec);}buildFilters();updateAll();fileLabel.textContent=currentFileName;updatedAt.textContent='Última leitura do Google Sheets: '+new Date().toLocaleString('pt-AO');}
+function buildFilters(){floorFilter.innerHTML='<option value="all">Todos</option>'+[...new Set(records.map(r=>r.floor))].sort((a,b)=>Number(b)-Number(a)).map(f=>`<option value="${f}">${f}º Piso</option>`).join('');fractionFilter.innerHTML='<option value="all">Todas</option>'+records.map(r=>`<option value="${r.fraction}">${r.fraction}</option>`).join('');monthStart.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join('');monthEnd.innerHTML=MONTHS.map((m,i)=>`<option value="${i}" ${i===11?'selected':''}>${m}</option>`).join('');}
+function filtered(){const fl=floorFilter.value,fr=fractionFilter.value,st=statusFilter.value,q=nameFilter.value.toLowerCase();return records.filter(r=>{if(fl!=='all'&&r.floor!==fl)return false;if(fr!=='all'&&r.fraction!==fr)return false;if(st!=='all'&&r.status!==st)return false;if(q&&!(r.name.toLowerCase().includes(q)||r.fraction.toLowerCase().includes(q)))return false;return true;});}
+function totals(data){const paid=data.reduce((s,r)=>s+r.paid,0),debt=data.reduce((s,r)=>s+r.debt,0);return{paid,debt,rate:(paid+debt)?paid/(paid+debt):0,debtors:data.filter(r=>r.debt>0).length,clear:data.filter(r=>r.debt===0).length};}
+function chart(id,type,data,options={}){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},...options}})}
+function updateAll(){const d=filtered();updateKpis(d);updateSummary(d);updateTable(d);updateMonthly(d)}
+function updateKpis(d){const t=totals(d);kpiPaid.textContent=money(t.paid);kpiDebt.textContent=money(t.debt);kpiDebtors.textContent=number.format(t.debtors);kpiClear.textContent=number.format(t.clear);kpiRate.textContent=percent(t.rate)}
+function groupFloor(d){const m=new Map();d.forEach(r=>{const o=m.get(r.floor)||{floor:r.floor,paid:0,debt:0,count:0};o.paid+=r.paid;o.debt+=r.debt;o.count++;m.set(r.floor,o)});return[...m.values()].sort((a,b)=>Number(b.floor)-Number(a.floor))}
+function updateSummary(d){const t=totals(d);chart('paidDebtChart','doughnut',{labels:['Total pago','Total em dívida'],datasets:[{data:[t.paid,t.debt],backgroundColor:['#16a34a','#dc2626'],borderWidth:0}]},{cutout:'68%'});const g=groupFloor(d);chart('paidByFloorChart','bar',{labels:g.map(x=>x.floor+'º'),datasets:[{label:'Pago',data:g.map(x=>x.paid),backgroundColor:'#16a34a'}]},{scales:{y:{beginAtZero:true}}});chart('debtByFloorChart','bar',{labels:g.map(x=>x.floor+'º'),datasets:[{label:'Dívida',data:g.map(x=>x.debt),backgroundColor:'#dc2626'}]},{scales:{y:{beginAtZero:true}}});rank('topCreditors',d.slice().sort((a,b)=>b.paid-a.paid).slice(0,10),r=>`${r.fraction} · ${r.name}`,r=>r.paid,Math.max(1,...d.map(r=>r.paid)))}
+function updateTable(d){const rows=d.slice().sort((a,b)=>b.debt-a.debt).map(r=>[r.fraction,r.name,money(r.monthly),money(r.paid),money(r.debt),money(r.totalDebt),badge(r.status),r.monthsPaid,r.monthsPending]);table('residentTable',['Fracção','Morador / Proprietário','Valor mensal','Total pago 2026','Dívida 2026','Dívida total','Estado','Meses pagos','Meses pendentes'],rows,true)}
+function selectedMonths(){let a=Number(monthStart.value||0),b=Number(monthEnd.value||11);if(a>b){let t=a;a=b;b=t}return MONTHS.slice(a,b+1)}
+function updateMonthly(d){const ms=selectedMonths();const totals=ms.map(m=>d.reduce((s,r)=>s+val(r.months[m]),0));chart('monthlyChart','line',{labels:ms,datasets:[{label:'Arrecadação mensal registada',data:totals,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.12)',fill:true,tension:.35,pointRadius:5}]},{scales:{y:{beginAtZero:true}}});const rows=d.map(r=>[r.fraction,r.name,...ms.map(m=>monthStatus(r,m))]);table('monthlyTable',['Fracção','Morador',...ms],rows,true)}
+function rank(id,items,labelFn,valueFn,max){const el=document.getElementById(id);if(!items.length){el.innerHTML='<div class="empty">Sem dados.</div>';return}el.innerHTML=items.map((x,i)=>{const v=valueFn(x),w=Math.max(4,Math.round(v/max*100));return`<div class="rank-item"><div><strong>${i+1}. ${labelFn(x)}</strong><div class="bar"><span style="width:${w}%"></span></div></div><strong>${money(v)}</strong></div>`}).join('')}
+function table(id,headers,rows,html=false){const el=document.getElementById(id);if(!rows.length){el.innerHTML='<tr><td class="empty">Sem dados para apresentar.</td></tr>';return}el.innerHTML='<thead><tr>'+headers.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>`<td class="${i>=2?'num':''}">${html?c:String(c)}</td>`).join('')+'</tr>').join('')+'</tbody>'}
+function exportCSV(tableId,filename){const rows=[...document.querySelectorAll('#'+tableId+' tr')].map(tr=>[...tr.children].map(td=>'"'+td.innerText.replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv;charset=utf-8;'}));a.download=filename;a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');pageTitle.textContent=b.textContent.replace(/^[^A-Za-zÀ-ú]+/,'').trim();setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),60)}));
+['floorFilter','fractionFilter','statusFilter','nameFilter','monthStart','monthEnd'].forEach(id=>document.getElementById(id).addEventListener('input',updateAll));
+// Carregar ao abrir
+
+loadExcelDefault();
+
+// Atualização automática a cada minuto
+
+setInterval(() => {
+
+    loadExcelDefault();
+
+}, 60000);
+
+// Atualiza quando voltar ao separador
+
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) {
+
+        loadExcelDefault();
+
+    }
+
+});
+</script>
+</body>
+</html>
